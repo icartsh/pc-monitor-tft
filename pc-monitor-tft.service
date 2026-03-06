@@ -1,0 +1,13 @@
+[Unit]
+Description=PC Monitor TFT Display
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/icartsh/workspace/pc-monitor-tft/main.py
+WorkingDirectory=/home/icartsh/workspace/pc-monitor-tft
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

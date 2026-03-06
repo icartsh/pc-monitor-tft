@@ -1,0 +1,21 @@
+{
+    "serial_port": "/dev/ttyUSB0",
+    "baud_rate": 921600,
+    "screen_width": 320,
+    "screen_height": 480,
+    "rotation": 0,
+    "update_interval": 1.0,
+    "theme": {
+        "bg_color": [0, 0, 0],
+        "title_color": [0, 200, 255],
+        "label_color": [180, 180, 180],
+        "value_color": [255, 255, 255],
+        "bar_bg_color": [40, 40, 40],
+        "bar_colors": {
+            "low": [0, 255, 100],
+            "mid": [255, 200, 0],
+            "high": [255, 50, 50]
+        },
+        "divider_color": [60, 60, 60]
+    }
+}
