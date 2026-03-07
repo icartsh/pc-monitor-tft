@@ -164,6 +164,16 @@ def get_ip_address() -> str:
         return ""
 
 
+def get_disk_usage(path: str = "/") -> dict:
+    """Get disk usage for the given mount point."""
+    disk = psutil.disk_usage(path)
+    return {
+        "total_gb": disk.total / (1024 ** 3),
+        "used_gb": disk.used / (1024 ** 3),
+        "percent": disk.percent,
+    }
+
+
 def get_uptime() -> str:
     """Get system uptime as human-readable string."""
     import time

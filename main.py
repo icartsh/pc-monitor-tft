@@ -15,7 +15,8 @@ import argparse
 
 from system_info import (
     get_cpu_usage, get_cpu_temperature, get_memory_usage,
-    get_network_usage, get_uptime, get_ip_address, PowerTracker,
+    get_network_usage, get_uptime, get_ip_address, get_disk_usage,
+    PowerTracker,
 )
 from renderer import render_frame, image_to_rgb565_list, SCREEN_WIDTH, SCREEN_HEIGHT
 from display import TftDisplay
@@ -60,6 +61,7 @@ def collect_stats(power_tracker: PowerTracker, net_tracker: dict) -> dict:
         },
         "uptime": uptime,
         "ip_address": get_ip_address(),
+        "disk": get_disk_usage(),
     }
 
 

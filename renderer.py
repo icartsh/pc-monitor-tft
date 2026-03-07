@@ -147,8 +147,6 @@ def render_frame(stats: dict, theme: dict) -> Image.Image:
     net = stats.get("network", {})
     net_up = net.get("upload_speed", 0)
     net_dn = net.get("download_speed", 0)
-    draw.text((mx, y), "NET", font=font_large, fill=title_color)
-    y += 19
     draw.text((mx, y), f"\u2191{format_bytes(net_up)}/s", font=font_medium, fill=(100, 200, 255))
     draw.text((mx + 82, y), f"\u2193{format_bytes(net_dn)}/s", font=font_medium, fill=(100, 255, 150))
     y += 17
@@ -157,6 +155,22 @@ def render_frame(stats: dict, theme: dict) -> Image.Image:
     if ip_addr:
         draw.text((mx, y), ip_addr, font=font_small, fill=label_color)
         y += 15
+
+    # Divider
+    draw.line([(mx, y), (LAYOUT_WIDTH - mx, y)], fill=divider_color, width=1)
+    y += 5
+
+    # === DISK ===
+    disk = stats.get("disk", {})
+    disk_used = disk.get("used_gb", 0)
+    disk_total = disk.get("total_gb", 0)
+    disk_pct = disk.get("percent", 0)
+    draw.text((mx, y), "DISK", font=font_large, fill=title_color)
+    draw.text((mx + 55, y), f"{disk_used:.0f}/{disk_total:.0f}G", font=font_medium, fill=value_color)
+    draw.text((mx + 130, y + 1), f"{disk_pct:.0f}%", font=font_small, fill=label_color)
+    y += 19
+    draw_progress_bar(draw, mx, y, bar_w, 9, disk_pct, theme)
+    y += 14
 
     # Divider
     draw.line([(mx, y), (LAYOUT_WIDTH - mx, y)], fill=divider_color, width=1)
